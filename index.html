@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Single Product Bill</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="bill-card">
+            <div class="bill-header">
+                <h2>TechMart</h2>
+                <p>Invoice #10982</p>
+            </div>
+            <div class="product-box">
+                <h3>Product Details</h3>
+                <div class="row">
+                    <span>Product Name</span>
+                    <strong id="p_name"></strong>
+                </div>
+                <div class="row">
+                    <span>Quantity</span>
+                    <strong id="qty"></strong>
+                </div>
+                <div class="row">
+                    <span>Price (per unit)</span>
+                    <strong id="price"></strong>
+                </div>
+                <div class="row">
+                    <span>Total Price</span>
+                    <strong id="total_price"></strong>
+                </div>
+            </div>
+            <div class="summary-box">
+                <div class="row">
+                    <span>Discount (10%)</span>
+                    <span id="disc"></span>
+                </div>
+                <div class="row total">
+                    <span>Total Amount</span>
+                    <span id="final_amount"></span>
+                </div>
+            </div>
+            <button class="pay-btn">Pay Now</button>
+        </div>
+        <script>
+
+        let pname = document.getElementById('p_name');
+        let qty = document.getElementById('qty');
+        let price = document.getElementById('price');
+        let total_price = document.getElementById('total_price');
+        let disc = document.getElementById('disc');
+        let final_amount = document.getElementById('final_amount');
+
+        pname.innerText = prompt("Enter Product Name");
+        qty.innerText = prompt("Enter Product Qty");
+        price.innerText += prompt("Enter Product Price");
+
+        total_price.innerText += qty.innerText * price.innerText;
+        disc.innerText = total_price.innerText * 0.10;
+        final_amount.innerText = total_price.innerText - disc.innerText;
+        </script>
+    </body>
+</html>
